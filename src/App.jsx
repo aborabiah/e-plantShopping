@@ -1,49 +1,50 @@
-
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
 import ProductList from './ProductList';
-import './App.css';
 import AboutUs from './AboutUs';
+import './App.css';
 
-function App() {
-  
-  const [showProductList, setShowProductList] = useState(false);
+const slides = [
+  ['greenhouse', 'The greenhouse'],
+  ['pothos', 'Pothos'],
+  ['hyacinth', 'Hyacinth in bloom']
+];
 
-  const handleGetStartedClick = () => {
-    setShowProductList(true);
-  };
+export default function App() {
+  const [page, setPage] = useState(window.location.hash || '#home');
+  const [slide, setSlide] = useState(0);
 
-  const handleHomeClick = () => {
-    setShowProductList(false);
-  };
+  useEffect(() => {
+    function changePage() {
+      setPage(window.location.hash || '#home');
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', changePage);
+    return () => window.removeEventListener('hashchange', changePage);
+  }, []);
+
+  if (page === '#plants' || page === '#cart') {
+    return <ProductList showCart={page === '#cart'} />;
+  }
 
   return (
-    <div className="app-container">
-      <div className={`landing-page ${showProductList ? 'fade-out' : ''}`}>
-        <div className="background-image"></div>
-        <div className="content">
-         <div className="landing_content">
-         <h1>Welcome To Paradise Nursery</h1>
-          <div className="divider"></div>
-          <p>Where Green Meets Serenity</p>
-         
-          <button className="get-started-button" onClick={handleGetStartedClick}>
-            Get Started
-          </button>
-         </div>
-          <div className="aboutus_container">
-          <AboutUs/>
-          </div>
-          </div>
-
+    <main className={'landing-page ' + slides[slide][0]}>
+      <header>
+        <div className="brand"><img src="./images/leaf.svg" alt="" />Paradise Nursery</div>
+        <nav><a href="#plants">Plants</a><a href="#cart">Cart</a></nav>
+      </header>
+      <section className="intro">
+        <p className="label">Indoor plant shop</p>
+        <h1>Paradise <em>Nursery</em></h1>
+        <AboutUs />
+        <button className="start" onClick={() => window.location.hash = 'plants'}>
+          Get Started <span aria-hidden="true">→</span>
+        </button>
+      </section>
+      <div className="gallery">
+        <span aria-live="polite">0{slide + 1} / 03 · {slides[slide][1]}</span>
+        <button aria-label="Previous image" onClick={() => setSlide((slide + 2) % 3)}>←</button>
+        <button aria-label="Next image" onClick={() => setSlide((slide + 1) % 3)}>→</button>
       </div>
-      <div className={`product-list-container ${showProductList ? 'visible' : ''}`}>
-        <ProductList onHomeClick={handleHomeClick}/>
-      </div>
-    </div>
+    </main>
   );
 }
-
-export default App;
-
-
-

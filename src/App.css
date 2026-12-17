@@ -1,147 +1,32 @@
-/* LandingPage.css */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
 .landing-page {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  background-color: #f8f8f8;
-}
-
-.background-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url('https://cdn.pixabay.com/photo/2017/07/13/08/59/greenhouse-2499758_1280.jpg');
-  background-size: 100% 100%;
-  background-position: center;
-  filter: brightness(0.8);
-}
-.content {
+  min-height: 100svh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  width: 100vw;
- top: 100px;
-  backdrop-filter: blur(4px);
-  background-color: rgba(0,0,0,0.5);
-  gap: 20px;
-}
-
-.landing_content {
- margin-top: 430px;
-  margin-left: 100px;
-  transform: translate(-50%, -50%);
-  z-index: 1;
-  text-align: center;
-  /* background-color: red; */
-  width: 400px;
-  height: 400px;
-  display: flex;
-  align-items: center;
   flex-direction: column;
-  justify-content: center;
-  gap: 10px;
+  color: #fffdf3;
+  background-color: #173f31;
+  background-image: linear-gradient(90deg, #07281fef, #092b21a8 42%, #0d241a12 87%),
+                    linear-gradient(#061f1799, transparent 30%, transparent 68%, #001d16b0),
+                    var(--photo);
+  background-size: cover;
+  background-position: center;
 }
-
-.content p,
-.content h1 {
-  color: white;
-}
-
-.content h1 {
-  font-size: 48px;
-  margin-bottom: 10px;
-}
-
-.content p {
-  font-size: 25px;
-}
-
-.divider {
-  width: 50px;
-  height: 2px;
-  background-color: #4caf50;
-  margin: 10px 0;
-}
-
-.get-started-button {
-  padding: 15px 25px;
-  font-size: 23px;
-  border: none;
-  border-radius: 5px;
-  background-color: #4caf50;
-  color: white;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  margin-top: 40px;
-}
-
-.get-started-button:hover {
-  background-color: #45a049;
-}
-
-/* ProductList.css */
-
-.product-list-container {
-  position: absolute;
-  overflow-x: hidden;
-  top: 100vh;
-  /* Initially off-screen */
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background-color: rgba(255, 255, 255, 0.9);
-  /* Adjust background opacity as needed */
-  transition: top 0.5s ease;
-  /* Smooth transition for top property */
-  overflow-y: auto;
-  /* Enable vertical scrolling */
-  z-index: 2;
-  /* Ensure it's above landing page content */
-  backdrop-filter: blur(5px);
-}
-
-.product-list-container.visible {
-  top: 0;
-}
-/* LandingPage.css */
-@media screen and (max-width: 768px) {
-  .content {
-    flex-direction: column;
-    align-items: center;
-    width: 100vw;
-    height: 100vh;
-  }
-
-  .landing_content {
-    margin-top: 100px; /* Adjust as needed */
-    margin-left: 0;
-    width: 80%; /* Adjust as needed */
-    text-align: center;
-  }
-
-  .aboutus_container {
-    margin-top: 20px; /* Adjust as needed */
-    width: 80%; /* Adjust as needed */
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .landing_content {
-    margin-top: 50px; /* Adjust as needed */
-    width: 90%; /* Adjust as needed */
-  }
-
-  .aboutus_container {
-    width: 90%; /* Adjust as needed */
-  }
+.greenhouse { --photo: url('./assets/greenhouse.jpg'); }
+.pothos { --photo: url('./assets/pothos.jpg'); }
+.hyacinth { --photo: url('./assets/hyacinth.jpg'); }
+.landing-page header { margin: 0 6%; padding-inline: 0; border-bottom: 1px solid #ffffff54; }
+.intro { margin: auto 9%; padding-block: 42px; }
+.label { display: flex; align-items: center; gap: 14px; color: #d6ed9e; text-transform: uppercase; font-size: 12px; letter-spacing: 3px; font-weight: bold; }
+.label::before { content: ''; width: 38px; height: 1px; background: currentColor; }
+.intro h1 { font-size: clamp(66px, 9vw, 142px); letter-spacing: -.055em; line-height: .9; margin: 24px 0 30px; }
+.intro em { display: block; color: #d6ed9e; }
+.start { margin-top: 30px; padding: 15px 26px; background: #d6ed9e; color: #123b2c; }
+.start span { margin-left: 26px; font-size: 22px; vertical-align: middle; }
+.start:hover { background: #eefaca; }
+.gallery { display: flex; align-items: center; justify-content: end; gap: 10px; margin: 0 6% 30px; }
+.gallery span { font-size: 14px; margin-right: 10px; }
+.gallery button { padding: 0; width: 44px; height: 44px; background: #102c2444; border: 1px solid #ffffffaa; font-size: 22px; }
+.gallery button:hover { background: #173f31; }
+@media (max-width: 700px) {
+  .landing-page { background-color: #385344; background-blend-mode: normal,normal,multiply; }
+  .intro { margin-inline: 6%; }
 }
